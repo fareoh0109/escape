@@ -547,7 +547,7 @@ if(gEnd>=0&&t-gEnd>5){cine=null;gDone=true;finale=false;lurker.visible=fly.visib
 addEventListener('pointerdown',()=>{if(cine>3.5&&secret=='g')grab++});
 function frenzy(){if(gDone)return;finale=true;
 const far=o=>Math.hypot(o.position.x-P.x,o.position.z-P.z);[...lamps].sort((a,b)=>far(b)-far(a)).forEach((o,i)=>setTimeout(()=>{if(finale){o.material.color.set(0x0a0604);hiss(.25,500,.6);if(flames[i])flames[i].visible=false}},500+i*400));st=100;en.freeze=2.5;pt.intensity=0;lm.color.set(0x331100);tone(180,900,1.6,.5,'sawtooth');tone(190,950,1.6,.3,'square');hiss(1.8,600,.8,'bandpass',0,true)}
-function quest(at){if(qs==0&&at(17,17))return{t:'拾起轆轤把手（E）',f(){qs=1;hm.visible=false;tone(700,900,.2,.2)}};
+function quest(at){if(qs==0&&at(17,17))return{t:'拿起古井把手（E）',f(){qs=1;hm.visible=false;tone(700,900,.2,.2)}};
 if(qs<2&&at(27,3,1.3))return qs?{t:'裝上把手打水（E）',f(){qs=2;doors['31,5'].lock=false;slide(1);setTimeout(()=>hiss(.8,900,.8,'bandpass'),600);show('古井','水桶裡有一把生鏽的鑰匙，上面刻著「藏」。倉庫可以打開了。','繼續',true)}}:{t:'打水的把手不見了（找找廚房）',f:rattle};
 if(qs==2&&at(31,8.3,1.2))return{t:'查看全家福（E）',f(){qs=3;ph.visible=false;bat=100;show('全家福','照片裡爸爸、媽媽、小春和一位家人，跟黃色的奶蛙笑成一團。哈哈哈哈(捧腹大笑)。可是後面的暗處，站著一隻長著尾巴的黑影。背面寫著：「做壞事的是它。」','繼續',true)}}}
 function target(){const at=(x,z,r=1.1)=>Math.hypot(x-P.x,z-P.z)<r;
@@ -652,7 +652,7 @@ sting-=dt;if(en.mode=='chase'){if(was!='chase'&&sting<0){sting=5;tone(220,660,.5
 if(st<30&&(breath-=dt)<0){breath=.9;hiss(.6,900,.22,'bandpass',0,true)}
 if(d<6&&(beat-=dt)<0){beat=.3+d*.12;tone(70,40,.15,.5);setTimeout(()=>tone(60,35,.12,.35),130)}
 if(!calm&&(hid?hid.seen&&d<1.4:d<.55&&see(en,P)))caught();
-$('tip').textContent=en.listen&&hid?'牠在外面⋯按住 Shift／屏息！':hid&&hidT>hidLim-3?'衣櫃深處有東西在呼吸⋯⋯快出去！（E）':target()?.t||'';$('bE').style.opacity=$('tip').textContent?1:.3;
+$('tip').textContent=en.listen&&hid?'牠在外面⋯按住 Shift／屏息！':hid&&hidT>hidLim-3?'衣櫃深處有東西在...呼吸?':target()?.t||'';$('bE').style.opacity=$('tip').textContent?1:.3;
 mini();$('cnt').textContent=(ROOMS.find(([,x,z,w,h])=>P.x>=x-.5&&P.x<x+w-.5&&P.z>=z-.5&&P.z<z+h-.5)?.[0]||'')+` 遺物 ${got}/${items.length}｜紙條 ${read.size}/5｜線索 ${found.size}/6${found.size==6&&!gDone?'｜去地下室開暗門':''}${gDone?'｜帶奶蛙回家':''}${low?'｜蹲下':''}${finale?'｜快逃回玄關大門！':lit?(hasKey?'':'｜拿鑰匙'):'｜先到佛間點燈籠'}`;$('st').style.width=(hid?br:st)+'%';$('lb').textContent=hid?'屏息':'體力';$('bR').textContent=hid?'屏息':'衝刺';$('bt').style.width=bat+'%'}
 gate.position.y+=((gateOpen?-.81:.8)-gate.position.y)*Math.min(1,dt*3);
 for(const d of Object.values(doors)){d.k+=((d.open?.92:en.peek==d?.2:0)-d.k)*Math.min(1,dt*8);d.o.position[d.ax?'x':'z']=(d.ax?d.x:d.z)+d.s*d.k}
