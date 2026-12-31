@@ -532,7 +532,7 @@ if(i==3){man(50,'#23262e',1.3,1);man(105,'#5a3a4a',1.15,1);frog(fim,225,105,0,-.
 if(i==4){e('#d8d8f0',40,35,13);R2('#1c1620',180,60,140,112);R2('#d8a048',215,95,40,77);frog(fim,235,60);const x=110-u*22;man(x-30,'#23262e',1);man(x,'#5a3a4a',.9);man(x+28,'#8c2a2a',.6);
 frog(shade,150,90+u*25,0,Math.sin(t*18)*.04);g.fillStyle='#c33';g.font='18px serif';g.fillText('嘻嘻……',95+Math.sin(t*20)*2,45)}
 R2(`rgba(0,0,0,${Math.max(1-u*2,(u-3.5)*2,0)})`,0,0,320,200);$('mt').textContent=TRUTH[i].slice(0,u*18+1);
-if(t>20){cine=null;$('mem').style.display='none';$('memc').style.filter='';run=true;show('暗門鑰匙','證據齊了。掌心多了一把冰冷的鑰匙。地下室的牆後面，有東西在笑。','繼續',true)}}
+if(t>20){cine=null;$('mem').style.display='none';$('memc').style.filter='';run=true;show('暗門鑰匙','證據齊了。掌心多了一把冰冷的鑰匙。現在，去地下室揭開真相吧','繼續',true)}}
 function pop(){run=false;$('face').src=LAUGH;$('scare').style.display='block';for(let i=0;i<9;i++)setTimeout(()=>tone(540-i*20,340-i*14,.11,.35,'sawtooth'),i*125);
 setTimeout(()=>{if(over)return;$('scare').style.display='none';run=true},1300)}
 function grabFilm(dt){const t=cine+=dt,k=(a,b)=>Math.min(Math.max((t-a)/(b-a),0),1),was=t-dt;
@@ -542,7 +542,7 @@ C.position.set(34,.95,16);C.rotation.set(-.08,-Math.PI/2,0);
 lurker.visible=v<1;lurker.position.set(36+(Math.random()-.5)*sh,0,16+(Math.random()-.5)*sh);lurker.scale.set(.9*(1-v),1.2*(1-v*.8),1);
 E.visible=true;E.position.set(33.7+1.55*h,Math.abs(Math.sin(h*Math.PI*3))*.25+(gEnd<0&&t>3.5?Math.abs(Math.sin(t*9))*.07:0),16.45);E.scale.set(.65,1.25,1);
 fly.visible=gEnd>=0;fly.position.set(36,v*.6,16);fly.rotation.y=t*3;if(was<3.2&&t>=3.2)croak(.4);
-$('cap').textContent=gEnd<0?(t<1.5?'牆後的小房間裡，黑影正蜷縮著。':t<3.5?'鈴鐺響了。奶蛙跳了進來！':'點畫面／按 E，和奶蛙一起抓住它！'+'●'.repeat(Math.min(grab,8))+'○'.repeat(8-Math.min(grab,8))):v<1?'抓住了！它的形狀正在散掉⋯⋯':'黑影消失了。奶蛙看著你，鈴鐺輕輕響了一聲。';
+$('cap').textContent=gEnd<0?(t<1.5?'牆後的小房間裡，黑影正蜷縮著。':t<3.5?'鈴鐺響了。奶蛙跳了進來！':'連續點擊畫面／按 E，和奶蛙一起抓住它！'+'●'.repeat(Math.min(grab,8))+'○'.repeat(8-Math.min(grab,8))):v<1?'抓住了！它的形狀正在散掉⋯⋯':'黑影消失了。奶蛙看著你，鈴鐺輕輕響了一聲。';
 if(gEnd>=0&&t-gEnd>5){cine=null;gDone=true;finale=false;lurker.visible=fly.visible=false;$('cine').style.display='none';$('hud').style.display='';en.x=en.px=32;en.z=en.pz=16;en.freeze=3;run=true;show('抓到黑影了','奶蛙不會再追你了。帶著遺物，一起回家吧。哈哈哈哈(捧腹大笑)','繼續',true)}}
 addEventListener('pointerdown',()=>{if(cine>3.5&&secret=='g')grab++});
 function frenzy(){if(gDone)return;finale=true;
