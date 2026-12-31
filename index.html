@@ -527,7 +527,7 @@ C.position.set(34,.95,16);C.rotation.set(-.08,-Math.PI/2,0);
 lurker.visible=v<1;lurker.position.set(36+(Math.random()-.5)*sh,0,16+(Math.random()-.5)*sh);lurker.scale.set(.9*(1-v),1.2*(1-v*.8),1);
 E.visible=true;E.position.set(33.7+1.55*h,Math.abs(Math.sin(h*Math.PI*3))*.25+(gEnd<0&&t>3.5?Math.abs(Math.sin(t*9))*.07:0),16.45);E.scale.set(.65,1.25,1);
 fly.visible=gEnd>=0;fly.position.set(36,v*.6,16);fly.rotation.y=t*3;if(was<3.2&&t>=3.2)croak(.4);
-$('cap').textContent=gEnd<0?(t<1.5?'牆後的小房間裡，黑影正蜷縮著。':t<3.5?'鈴鐺響了。奶蛙跳了進來！':'點畫面／按 E，和奶蛙一起抓住它！'+'●'.repeat(Math.min(grab,8))+'○'.repeat(8-Math.min(grab,8))):v<1?'抓住了！它的形狀正在散掉⋯⋯':'黑影消失了。奶蛙看著你，鈴鐺輕輕響了一聲。';
+$('cap').textContent=gEnd<0?(t<1.5?'牆後的小房間裡，黑影正蜷縮著。':t<3.5?'鈴鐺響了。奶蛙跳了進來！':'點擊畫面/按E，和奶蛙一起抓住它！'+'●'.repeat(Math.min(grab,8))+'○'.repeat(8-Math.min(grab,8))):v<1?'抓住了！它的形狀正在散掉⋯⋯':'黑影消失了。奶蛙看著你，鈴鐺輕輕響了一聲。';
 if(gEnd>=0&&t-gEnd>5){cine=null;gDone=true;lurker.visible=fly.visible=false;$('cine').style.display='none';$('hud').style.display='';en.x=en.px=32;en.z=en.pz=16;en.freeze=3;run=true;show('抓到黑影了','奶蛙不會再追你了。帶著遺物，一起回家吧。','繼續',true)}}
 addEventListener('pointerdown',()=>{if(cine>3.5&&secret=='g')grab++});
 function frenzy(){finale=true;
@@ -585,7 +585,7 @@ for(const [id,key] of [['sQ','q'],['sK','k'],['sB','b'],['sV','v'],['sS','s'],['
 const T=$('msg').innerHTML;record(true);
 $('book').onclick=()=>{$('rec').textContent=NOTES.slice(0,save.page).map((n,i)=>'第 '+(i+1)+' 頁　'+n[2]).join('\n');$('book').style.display='none'};
 $('re').onclick=()=>{loops=0;over=true;$('go').onclick()};
-$('home').onclick=()=>{loops=0;reset();over=true;show('古宅逃脫','','開始');$('msg').innerHTML=T;$('home').style.display='none'};
+$('home').onclick=()=>{loops=0;reset();over=true;show('奶家宅逃脫','','開始');$('msg').innerHTML=T;$('home').style.display='none'};
 {L.shadow.mapSize.set(1024,1024);L.shadow.bias=-.002;L.shadow.camera.near=.1;S.traverse(o=>{if(o.isMesh&&!o.material.transparent)o.castShadow=o.receiveShadow=true})}
 const hand=new THREE.Group(),metal=new THREE.MeshPhongMaterial({color:0x2a2c30,shininess:80}),grip=new THREE.Mesh(new THREE.CylinderGeometry(.016,.016,.15,10),metal),head=new THREE.Mesh(new THREE.CylinderGeometry(.03,.018,.05,12),metal);
 grip.rotation.x=head.rotation.x=-Math.PI/2;head.position.z=-.095;hand.add(grip);hand.add(head);C.add(hand);
@@ -633,7 +633,7 @@ sting-=dt;if(en.mode=='chase'){if(was!='chase'&&sting<0){sting=5;tone(220,660,.5
 if(st<30&&(breath-=dt)<0){breath=.9;hiss(.6,900,.22,'bandpass',0,true)}
 if(d<6&&(beat-=dt)<0){beat=.3+d*.12;tone(70,40,.15,.5);setTimeout(()=>tone(60,35,.12,.35),130)}
 if(!calm&&(hid?hid.seen&&d<1.4:d<.55&&see(en,P)))caught();
-$('tip').textContent=en.listen&&hid?'牠在外面⋯按住 Shift／屏息！':hid&&hidT>hidLim-3?'衣櫃深處有東西在呼吸⋯⋯快出去！（E）':target()?.t||'';$('bE').style.opacity=$('tip').textContent?1:.3;
+$('tip').textContent=en.listen&&hid?'牠在外面⋯按住 Shift／屏息！':hid&&hidT>hidLim-3?'衣櫃深處有東西在呼吸...?（E）':target()?.t||'';$('bE').style.opacity=$('tip').textContent?1:.3;
 mini();$('cnt').textContent=(ROOMS.find(([,x,z,w,h])=>P.x>=x-.5&&P.x<x+w-.5&&P.z>=z-.5&&P.z<z+h-.5)?.[0]||'')+` 遺物 ${got}/${items.length}｜紙條 ${read.size}/5｜線索 ${found.size}/6${found.size==6&&!gDone?'｜去地下室開暗門':''}${low?'｜蹲下':''}${finale?'｜快逃回玄關大門！':lit?(hasKey?'':'｜拿鑰匙'):'｜先到佛間點燈籠'}`;$('st').style.width=(hid?br:st)+'%';$('lb').textContent=hid?'屏息':'體力';$('bR').textContent=hid?'屏息':'衝刺';$('bt').style.width=bat+'%'}
 gate.position.y+=((gateOpen?-.81:.8)-gate.position.y)*Math.min(1,dt*3);
 for(const d of Object.values(doors)){d.k+=((d.open?.92:en.peek==d?.2:0)-d.k)*Math.min(1,dt*8);d.o.position[d.ax?'x':'z']=(d.ax?d.x:d.z)+d.s*d.k}
