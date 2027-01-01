@@ -685,7 +685,7 @@ sting-=dt;if(en.mode=='chase'){if(was!='chase'&&sting<0){sting=5;tone(220,660,.5
 if(st<30&&(breath-=dt)<0){breath=.9;hiss(.6,900,.22,'bandpass',0,true)}
 if(d<6&&(beat-=dt)<0){beat=.3+d*.12;tone(70,40,.15,.5);setTimeout(()=>tone(60,35,.12,.35),130)}
 if(!calm&&(hid?hid.seen&&d<1.4:d<.55&&see(en,P)))caught();
-$('tip').textContent=en.listen&&hid?'牠在外面⋯按住 Shift／屏息！':tvW>2?'電視裡有東西在看你⋯⋯快站起來！':hid&&hidT>hidLim-3?'衣櫃深處有東西在呼吸⋯⋯快出去！（E）':target()?.t||'';$('bE').style.opacity=$('tip').textContent?1:.3;
+$('tip').textContent=en.listen&&hid?'牠在外面⋯按住 Shift／屏息！':tvW>2?'電視裡有東西...?':hid&&hidT>hidLim-3?'衣櫃深處有...（E）':target()?.t||'';$('bE').style.opacity=$('tip').textContent?1:.3;
 mini();$('cnt').textContent=(ROOMS.find(([,x,z,w,h])=>P.x>=x-.5&&P.x<x+w-.5&&P.z>=z-.5&&P.z<z+h-.5)?.[0]||'')+` 遺物 ${got}/${items.length}｜紙條 ${read.size}/5｜線索 ${found.size}/6${found.size==6&&!gDone?'｜去地下室開暗門':''}${gDone?'｜帶奶蛙回家':''}${low?'｜蹲下':''}${finale?'｜快逃回玄關大門！':lit?(hasKey?'':'｜拿鑰匙'):'｜先到佛間點燈籠'}`;$('st').style.width=(hid?br:st)+'%';$('lb').textContent=hid?'屏息':'體力';$('bR').textContent=hid?'屏息':'衝刺';$('bt').style.width=bat+'%'}
 gate.position.y+=((gateOpen?-.81:.8)-gate.position.y)*Math.min(1,dt*3);
 for(const d of Object.values(doors)){d.k+=((d.open?.92:en.peek==d?.2:0)-d.k)*Math.min(1,dt*8);d.o.position[d.ax?'x':'z']=(d.ax?d.x:d.z)+d.s*d.k}
